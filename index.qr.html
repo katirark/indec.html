@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QR Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+<h2>QR Code Generator</h2>
+
+<input type="text" id="link" placeholder="https://qrcode-azure-tau.vercel.app/" size="40">
+<br><br>
+
+<button onclick="makeQR()">Generate QR</button>
+
+<div id="qrcode" style="margin-top:20px;"></div>
+
+<script>
+function makeQR() {
+    var qr = document.getElementById("qrcode");
+    qr.innerHTML = "https://qrcode-azure-tau.vercel.app/";
+
+    var text = document.getElementById("link").value;
+
+    if(text === "") {
+        alert("Link daalo!");
+        return;
+    }
+
+    new QRCode(qr, text);
+}
+</script>
+
+</body>
+</html>
